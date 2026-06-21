@@ -1,0 +1,37 @@
+[
+  {
+    "description": "Valid login",
+    "username": "Admin",
+    "password": "admin123",
+    "errorType": null,
+    "expectedError": null
+  },
+  {
+    "description": "Invalid password",
+    "username": "Admin",
+    "password": "wrongpassword",
+    "errorType": "authentication",
+    "expectedError": "Invalid credentials"
+  },
+  {
+    "description": "Invalid username",
+    "username": "wronguser",
+    "password": "admin123",
+    "errorType": "authentication",
+    "expectedError": "Invalid credentials"
+  },
+  {
+    "description": "Empty username",
+    "username": "",
+    "password": "admin123",
+    "errorType": "validation",
+    "expectedError": "Required"
+  },
+  {
+    "description": "Empty password",
+    "username": "Admin",
+    "password": "",
+    "errorType": "validation",
+    "expectedError": "Required"
+  }
+]
