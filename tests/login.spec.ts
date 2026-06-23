@@ -16,13 +16,15 @@ test.describe('OrangeHRM Login Feature - Data Driven', () => {
 
       if (data.errorType) {
         if (data.errorType === 'validation') {
-          await expect(loginPage.validationError).toBeVisible();
-          await expect(loginPage.validationError).toContainText(data.expectedError);
+          await expect(loginPage.validationError.first()).toBeVisible();
+          await expect(loginPage.validationError.first()).toContainText(data.expectedError);
         } else if (data.errorType === 'authentication') {
+          await loginPage.authError.waitFor({ state: 'visible' });
           await expect(loginPage.authError).toBeVisible();
           await expect(loginPage.authError).toContainText(data.expectedError);
         }
       } else {
+        await page.waitForURL(/.*dashboard/);
         await expect(page).toHaveURL(/.*dashboard/);
       }
     });
